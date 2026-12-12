@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#17120F">
+  <title>Страница не найдена — Терра</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Manrope:wght@400&family=Montserrat:wght@500;600&display=swap&subset=cyrillic" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .error-layout { display: grid; align-items: center; min-height: 100svh; padding: var(--gutter); }
+    .error-card { width: min(100%, 1080px); padding: clamp(22px, 4.4vw, 62px); }
+    .error-content { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .95fr); align-items: center; gap: clamp(24px, 4vw, 56px); margin-top: 32px; }
+    .error-copy { display: grid; justify-items: start; gap: 16px; }
+    .error-code { color: var(--orange-hover); font: 600 clamp(46px, 8vw, 112px) / .95 var(--f-head); letter-spacing: -.03em; }
+    .error-title { font: 500 clamp(28px, 4.4vw, 60px) / 1.03 var(--f-head); letter-spacing: -.01em; }
+    .error-copy .btn { margin-top: 8px; }
+    .error-photo { width: 100%; }
+    @media (max-width: 640px) {
+      .error-content { grid-template-columns: minmax(0, 1fr); }
+      .error-photo { width: min(86%, 245px); justify-self: center; }
+    }
+  </style>
+</head>
+<body>
+  <main class="error-layout">
+    <div class="card card--sand error-card">
+      <a href="/" class="logo logo--dark logo--sm" aria-label="Терра — на главную"><span class="logo__blob" aria-hidden="true"></span><span class="logo__text">терра</span></a>
+      <div class="error-content">
+        <div class="error-copy">
+          <p class="error-code">404</p>
+          <h1 class="error-title">Страница не&nbsp;найдена</h1>
+          <p>Проверьте адрес или вернитесь на&nbsp;главную.</p>
+          <a href="/" class="btn btn--outline-dark">На&nbsp;главную</a>
+        </div>
+        <img class="error-photo" src="/assets/img/hero-plate.jpg" width="1024" height="1024" alt="">
+      </div>
+    </div>
+  </main>
+</body>
+</html>
