@@ -144,7 +144,7 @@ const WEB3FORMS_KEY = '';
 
     // Разбиваем заголовки на слова, чтобы они «выезжали» снизу
     $$('[data-split]').forEach(el => {
-      const words = el.textContent.trim().split(/\s+/);
+      const words = el.textContent.trim().split(/[ \t\r\n\f]+/);
       el.setAttribute('aria-label', el.textContent.trim());
       el.innerHTML = words.map(w => `<span class="w" aria-hidden="true" style="display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em"><span class="wi" style="display:inline-block">${w}</span></span>`).join(' ');
       gsap.from($$('.wi', el), {
@@ -157,8 +157,6 @@ const WEB3FORMS_KEY = '';
     const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
     tl.from('.hero__nav', { y: -20, opacity: 0, duration: .7 })
       .from('.tags', { opacity: 0, duration: .8 }, '-=.4')
-      .from('.hero__wordmark .logo__text', { yPercent: 60, opacity: 0, duration: 1.1, ease: 'power4.out' }, '-=.6')
-      .from('.hero__wordmark .logo__blob', { scale: 0, duration: 1.2, ease: 'elastic.out(1, .55)' }, '-=.8')
       .from('.hero__plate', { scale: .82, rotation: -35, opacity: 0, duration: 1.4, ease: 'power3.out' }, '-=1.1')
       .from('.hero__offer > *', { y: 30, opacity: 0, duration: .8, stagger: .09 }, '-=1')
       .from('.stats--bar li', { y: 20, opacity: 0, duration: .6, stagger: .08 }, '-=.6');
