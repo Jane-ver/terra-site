@@ -91,7 +91,7 @@ const WEB3FORMS_KEY = '';
         if (bad) ok = false;
       });
       if (!ok) {
-        status.textContent = 'Пожалуйста, заполните имя и контакт для связи.';
+        status.textContent = 'Пожалуйста, заполните имя и контакт для связи';
         status.classList.add('is-error');
         (name.value.trim() ? contactField : name).focus();
         return;
