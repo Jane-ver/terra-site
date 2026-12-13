@@ -417,9 +417,8 @@ h1, h2, h3 { overflow-wrap: break-word; hyphens: auto; }
 
 /* ---------- 11 Вопросы ---------- */
 .faq__card { display: grid; grid-template-columns: 440px minmax(0, 1fr); gap: 80px; padding: 40px var(--pad) 56px; }
-.faq__left { --script-overlap: -.103em; display: flex; flex-direction: column; align-items: flex-start; gap: 40px; padding-top: 16px; }
+.faq__left { --script-overlap: -.103em; padding-top: 16px; }
 .faq__left .script { font-size: clamp(42px, 4.73vw, 68px); }
-.faq__left .lead { font-size: 17px; line-height: 1.41; opacity: .75; max-width: 420px; }
 .faq__list { border-top: 1px solid rgba(28, 21, 18, .2); }
 .qa { border-bottom: 1px solid rgba(28, 21, 18, .2); }
 .qa summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 26px 0; font-family: var(--f-head); font-weight: 600; font-size: clamp(16px, 1.35vw, 19px); line-height: 1.3; }
@@ -570,7 +569,6 @@ body.menu-open { overflow: hidden; }
   .review { scroll-snap-align: center; min-height: 360px; }
 
   .faq__card { grid-template-columns: 1fr; gap: 32px; }
-  .faq__left { gap: 24px; }
 
   .contact__card { min-height: 0; display: flex; flex-direction: column; }
   .contact__photo { position: relative; width: 100%; aspect-ratio: 4 / 3; clip-path: polygon(0 0, 100% 0, 100% 86%, 0 100%); }
@@ -601,6 +599,11 @@ body.menu-open { overflow: hidden; }
   .stats__caption { flex-basis: 100%; margin: 8px 0 0; }
   .subline { display: none; }
   .problem__head { padding-inline: 20px; }
+  .problem__card { background: #2a120a url("../assets/img/bowl-backdrop.webp") center / cover no-repeat; }
+  .problem .card__bg {
+    -webkit-mask-image: linear-gradient(transparent, #000 23%, #000 85%, transparent);
+    mask-image: linear-gradient(transparent, #000 23%, #000 85%, transparent);
+  }
 
   .business__title .h-xl { font-size: 32px; }
   .business__line2 { gap: 10px; }
@@ -609,7 +612,8 @@ body.menu-open { overflow: hidden; }
   .bcard--photo { grid-row: auto; }
   .bcard--img { aspect-ratio: 4 / 3; }
 
-  .block-head, .products .block-head, .prices .block-head { padding-top: 32px; }
+  .block-head, .products .block-head { padding-top: 32px; }
+  .prices .block-head { padding-top: 40px; gap: 12px; }
   .block-title .script { line-height: 1.12; }
   .products__grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); gap: 16px; padding-bottom: 6px; scrollbar-width: none; }
   .products__grid::-webkit-scrollbar { display: none; }
@@ -617,7 +621,7 @@ body.menu-open { overflow: hidden; }
   .chips { padding-top: 32px; }
   .chips span { font-size: 13px; padding: 8px 14px; }
 
-  .case--main { margin-top: 32px; }
+  .case--main { margin-top: 20px; }
   .case__body { padding: 28px clamp(16px, 5.65vw, 22px); }
   .case--main .h-md { font-size: clamp(18px, 5.15vw, 22px); }
   .case__results { flex-wrap: wrap; gap: 16px 20px; }
@@ -647,7 +651,9 @@ body.menu-open { overflow: hidden; }
   .facts b { font-size: 26px; min-width: 110px; }
   .about__cta .btn { flex: 1 1 100%; }
 
-  .reviews__list { padding-inline: 20px; grid-auto-columns: 86%; }
+  .tiers { padding-top: 20px; }
+
+  .reviews__list { padding-inline: 20px; grid-auto-columns: 86%; margin-top: 20px; }
   .review { padding: 26px; }
   .review blockquote { font-size: 16px; }
   .review figcaption { min-width: 0; }
@@ -655,7 +661,6 @@ body.menu-open { overflow: hidden; }
   .qa summary { padding: 20px 0; gap: 16px; }
   .qa summary i { width: 36px; height: 36px; }
   .qa__a p { padding-right: 0; }
-  .faq__left .btn { width: 100%; }
 
   .contact__body { padding-inline: 20px; }
   .contact__body .script { font-size: clamp(35px, 10vw, 44px); }
